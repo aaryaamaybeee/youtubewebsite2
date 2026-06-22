@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Pushpa Choudhary – CS/IT Lectures</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Tokens ──────────────────────────────────────────── */
+    :root {
+      --navy:    #0f1e3c;
+      --navy2:   #162447;
+      --indigo:  #1e3a6e;
+      --saffron: #f7941d;
+      --gold:    #fbbf24;
+      --cream:   #f5f0e8;
+      --white:   #ffffff;
+      --muted:   #94a3b8;
+      --card-bg: #1a2d52;
+      --border:  rgba(247,148,29,.25);
+      --radius:  12px;
+      --shadow:  0 4px 24px rgba(0,0,0,.35);
+    }
+
+    /* ── Reset ───────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ── Nav ─────────────────────────────────────────────── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(15,30,60,.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .nav-brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 1.1rem;
+      color: var(--white);
+    }
+    .nav-brand span { color: var(--saffron); }
+    .nav-links { display: flex; gap: 1.8rem; }
+    .nav-links a {
+      font-size: .9rem; font-weight: 500;
+      color: var(--muted); transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--saffron); }
+
+    /* ── Hero ────────────────────────────────────────────── */
+    .hero {
+      padding: 80px 1.5rem 60px;
+      max-width: 900px; margin: 0 auto;
+      text-align: center;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      background: rgba(247,148,29,.15);
+      border: 1px solid var(--border);
+      color: var(--saffron);
+      font-size: .8rem; font-weight: 600;
+      letter-spacing: .1em; text-transform: uppercase;
+      padding: .35rem .9rem; border-radius: 99px;
+      margin-bottom: 1.4rem;
+    }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 700; line-height: 1.18;
+      margin-bottom: 1rem;
+    }
+    .hero h1 .chalk {
+      display: inline-block;
+      position: relative;
+      color: var(--saffron);
+    }
+    .hero h1 .chalk::after {
+      content: '';
+      position: absolute; left: 0; bottom: -4px;
+      width: 0; height: 3px;
+      background: var(--saffron);
+      border-radius: 2px;
+      animation: chalk-line 1.2s .5s ease forwards;
+    }
+    @keyframes chalk-line { to { width: 100%; } }
+    .hero p {
+      color: var(--muted); font-size: 1.05rem;
+      max-width: 620px; margin: 0 auto 2rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: .45rem;
+      padding: .7rem 1.6rem; border-radius: var(--radius);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: .95rem; font-weight: 600;
+      cursor: pointer; transition: all .2s; border: none;
+    }
+    .btn-primary { background: var(--saffron); color: var(--navy); }
+    .btn-primary:hover { background: var(--gold); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(247,148,29,.4); }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--white);
+    }
+    .btn-ghost:hover { border-color: var(--saffron); color: var(--saffron); }
+
+    /* ── Stats bar ───────────────────────────────────────── */
+    .stats {
+      display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin: 0 1.5rem 4rem;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem; font-weight: 700; color: var(--saffron);
+    }
+    .stat-label { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+
+    /* ── Section wrapper ─────────────────────────────────── */
+    section { padding: 0 1.5rem 5rem; max-width: 1100px; margin: 0 auto; }
+    .section-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      flex-wrap: wrap; gap: .5rem;
+      margin-bottom: 2rem;
+    }
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.6rem; font-weight: 700;
+    }
+    .section-title span { color: var(--saffron); }
+    .section-sub { font-size: .85rem; color: var(--muted); }
+
+    /* ── Video grid ──────────────────────────────────────── */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.4rem;
+    }
+    .video-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform .22s, box-shadow .22s;
+    }
+    .video-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .video-thumb {
+      position: relative; padding-top: 56.25%; background: #0a1628;
+    }
+    .video-thumb iframe {
+      position: absolute; inset: 0; width: 100%; height: 100%; border: none;
+    }
+    .video-thumb .play-overlay {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,.45);
+      cursor: pointer; transition: background .2s;
+    }
+    .play-overlay:hover { background: rgba(0,0,0,.2); }
+    .play-icon {
+      width: 52px; height: 52px;
+      background: var(--saffron);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .play-icon svg { width: 22px; height: 22px; fill: var(--navy); margin-left: 3px; }
+    .video-body { padding: 1rem 1.1rem 1.2rem; }
+    .video-tag {
+      display: inline-block;
+      font-size: .7rem; font-weight: 600; letter-spacing: .08em;
+      text-transform: uppercase;
+      background: rgba(247,148,29,.12);
+      color: var(--saffron);
+      padding: .2rem .55rem; border-radius: 4px; margin-bottom: .5rem;
+    }
+    .video-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: .98rem; font-weight: 600; line-height: 1.4;
+      margin-bottom: .4rem;
+    }
+    .video-desc { font-size: .83rem; color: var(--muted); }
+    .video-link-btn {
+      display: inline-flex; align-items: center; gap: .35rem;
+      margin-top: .9rem;
+      font-size: .82rem; font-weight: 600;
+      color: var(--saffron); border: 1px solid var(--border);
+      padding: .35rem .85rem; border-radius: 6px;
+      transition: all .2s;
+    }
+    .video-link-btn:hover { background: rgba(247,148,29,.1); }
+    .video-link-btn svg { width: 13px; height: 13px; fill: currentColor; }
+
+    /* ── Notes upload / download ─────────────────────────── */
+    .notes-area { display: grid; gap: 2rem; grid-template-columns: 1fr 1fr; }
+    @media(max-width:700px){ .notes-area { grid-template-columns: 1fr; } }
+
+    .upload-box {
+      background: var(--card-bg);
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+    .upload-box h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem; font-weight: 600; margin-bottom: .4rem;
+    }
+    .upload-box p { font-size: .85rem; color: var(--muted); margin-bottom: 1.2rem; }
+    .upload-label {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: var(--saffron); color: var(--navy);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: .9rem;
+      padding: .65rem 1.4rem; border-radius: 8px; cursor: pointer;
+      transition: background .2s;
+    }
+    .upload-label:hover { background: var(--gold); }
+    .upload-label svg { width: 16px; height: 16px; fill: var(--navy); }
+    #fileInput { display: none; }
+    .upload-meta { font-size: .75rem; color: var(--muted); margin-top: .8rem; }
+    #uploadStatus {
+      margin-top: 1rem; font-size: .85rem;
+      padding: .5rem .9rem; border-radius: 6px;
+      display: none;
+    }
+    #uploadStatus.success { background: rgba(34,197,94,.15); color: #4ade80; border: 1px solid rgba(34,197,94,.3); }
+    #uploadStatus.error   { background: rgba(239,68,68,.15);  color: #f87171; border: 1px solid rgba(239,68,68,.3); }
+
+    /* Notes list */
+    .notes-list-box {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .notes-list-header {
+      padding: 1rem 1.3rem;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: .95rem; font-weight: 600;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .notes-count {
+      font-size: .78rem; font-weight: 500;
+      background: rgba(247,148,29,.15); color: var(--saffron);
+      padding: .15rem .55rem; border-radius: 99px;
+    }
+    .notes-list { padding: .5rem 0; }
+    .note-item {
+      display: flex; align-items: center; gap: .9rem;
+      padding: .8rem 1.3rem;
+      border-bottom: 1px solid rgba(255,255,255,.04);
+      transition: background .15s;
+    }
+    .note-item:last-child { border-bottom: none; }
+    .note-item:hover { background: rgba(255,255,255,.04); }
+    .note-icon {
+      flex-shrink: 0; width: 36px; height: 36px;
+      background: rgba(247,148,29,.12);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .note-icon svg { width: 18px; height: 18px; fill: var(--saffron); }
+    .note-meta { flex: 1; min-width: 0; }
+    .note-name {
+      font-size: .88rem; font-weight: 600;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .note-info { font-size: .75rem; color: var(--muted); }
+    .note-dl {
+      display: flex; align-items: center; gap: .3rem;
+      font-size: .78rem; font-weight: 600; color: var(--saffron);
+      border: 1px solid var(--border);
+      padding: .3rem .75rem; border-radius: 6px;
+      cursor: pointer; transition: all .2s; white-space: nowrap;
+      background: transparent;
+    }
+    .note-dl:hover { background: rgba(247,148,29,.1); }
+    .note-dl svg { width: 12px; height: 12px; fill: currentColor; }
+    #notesList-empty {
+      text-align: center; padding: 2.5rem 1rem;
+      color: var(--muted); font-size: .9rem;
+    }
+
+    /* ── About / Contact ─────────────────────────────────── */
+    .about-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: grid; grid-template-columns: auto 1fr; gap: 1.5rem;
+      align-items: start;
+    }
+    @media(max-width:600px){ .about-card { grid-template-columns: 1fr; text-align: center; } }
+    .avatar {
+      width: 88px; height: 88px; border-radius: 50%;
+      background: linear-gradient(135deg,var(--saffron),var(--indigo));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem; font-weight: 700; color: var(--white);
+      flex-shrink: 0;
+    }
+    .about-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.3rem; font-weight: 700; margin-bottom: .25rem;
+    }
+    .about-role { font-size: .88rem; color: var(--saffron); margin-bottom: .8rem; font-weight: 500; }
+    .about-bio { font-size: .9rem; color: var(--muted); line-height: 1.65; margin-bottom: 1rem; }
+    .contact-row { display: flex; gap: .8rem; flex-wrap: wrap; }
+    .contact-chip {
+      display: inline-flex; align-items: center; gap: .4rem;
+      font-size: .82rem; color: var(--muted);
+      background: rgba(255,255,255,.05);
+      padding: .35rem .75rem; border-radius: 6px;
+    }
+    .contact-chip svg { width: 14px; height: 14px; fill: var(--saffron); }
+
+    /* ── Footer ──────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem;
+      text-align: center;
+      font-size: .8rem; color: var(--muted);
+    }
+    footer a { color: var(--saffron); }
+
+    /* ── Responsive nav ──────────────────────────────────── */
+    @media(max-width:560px){
+      .nav-links { gap: 1rem; font-size: .82rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Dr. <span>Pushpa Choudhary</span></div>
+  <div class="nav-links">
+    <a href="#videos">Videos</a>
+    <a href="#notes">Notes</a>
+    <a href="#about">About</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">🎓 CS/IT Lectures in Hindi</div>
+  <h1>Learn Computer Science<br>from a <span class="chalk">Professor</span></h1>
+  <p>B.Tech · M.Tech · GATE · Class 11–12 PCM · JEE · NEET — 22+ years of teaching experience, now online.</p>
+  <div class="hero-btns">
+    <a class="btn btn-primary" href="https://www.youtube.com/@dr.pushpachoudhary2082" target="_blank">
+      <!-- YouTube icon -->
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.4 5 12 5 12 5s-4.4 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.3.9C6.8 19 12 19 12 19s4.4 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.5V9l5.4 2.8-5.4 2.7z"/></svg>
+      Visit Channel
+    </a>
+    <a class="btn btn-ghost" href="#notes">📄 Get Notes</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-num">22+</div><div class="stat-label">Years Teaching</div></div>
+  <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Research Papers</div></div>
+  <div class="stat"><div class="stat-num">B.Tech</div><div class="stat-label">/ M.Tech / GATE</div></div>
+  <div class="stat"><div class="stat-num">Hindi</div><div class="stat-label">Medium Lectures</div></div>
+</div>
+
+<!-- VIDEOS -->
+<section id="videos">
+  <div class="section-head">
+    <h2 class="section-title">📺 <span>Video</span> Lectures</h2>
+    <a class="section-sub" href="https://www.youtube.com/@dr.pushpachoudhary2082" target="_blank">View all on YouTube →</a>
+  </div>
+
+  <!--
+  ════════════════════════════════════════════════════════
+  HOW TO ADD VIDEOS:
+  Copy a <div class="video-card"> block below and change:
+    - data-yt-id   → the YouTube video ID (from the URL: ?v=XXXX)
+    - data-tag     → category label (e.g. "Data Structures")
+    - data-title   → video title
+    - data-desc    → short description
+  ════════════════════════════════════════════════════════
+  -->
+
+  <div class="video-grid" id="videoGrid">
+
+    <!-- Example card 1 – replace data-yt-id with a real video ID -->
+    <div class="video-card"
+         data-yt-id="PLACEHOLDER_ID_1"
+         data-tag="B.Tech CS/IT"
+         data-title="Introduction to Data Structures"
+         data-desc="Arrays, linked lists, stacks and queues explained step by step in Hindi.">
+    </div>
+
+    <!-- Example card 2 -->
+    <div class="video-card"
+         data-yt-id="PLACEHOLDER_ID_2"
+         data-tag="GATE"
+         data-title="Operating Systems – Process Scheduling"
+         data-desc="FCFS, SJF, Round Robin scheduling algorithms with solved examples.">
+    </div>
+
+    <!-- Example card 3 -->
+    <div class="video-card"
+         data-yt-id="PLACEHOLDER_ID_3"
+         data-tag="Class 12"
+         data-title="Computer Networks – OSI Model"
+         data-desc="All 7 layers of OSI model explained clearly in Hindi medium.">
+    </div>
+
+  </div><!-- /videoGrid -->
+</section>
+
+<!-- NOTES -->
+<section id="notes">
+  <div class="section-head">
+    <h2 class="section-title">📂 <span>Notes</span> &amp; Resources</h2>
+    <span class="section-sub">Upload PDFs, code files, or ZIP archives</span>
+  </div>
+
+  <div class="notes-area">
+
+    <!-- Upload panel -->
+    <div class="upload-box">
+      <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#f7941d" stroke-width="1.5" style="margin:0 auto .9rem">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0-4 4m4-4 4 4M4 20h16"/>
+      </svg>
+      <h3>Upload Notes / Code</h3>
+      <p>Add files here — students can instantly download them.</p>
+      <label class="upload-label" for="fileInput">
+        <svg viewBox="0 0 20 20"><path d="M10 3a1 1 0 0 1 1 1v5h5a1 1 0 1 1 0 2h-5v5a1 1 0 1 1-2 0v-5H4a1 1 0 1 1 0-2h5V4a1 1 0 0 1 1-1z"/></svg>
+        Choose File
+      </label>
+      <input type="file" id="fileInput" multiple accept=".pdf,.doc,.docx,.zip,.py,.c,.cpp,.java,.txt,.ppt,.pptx,.xlsx" />
+      <div class="upload-meta">PDF · DOCX · PPT · Code · ZIP — up to 50 MB</div>
+      <div id="uploadStatus"></div>
+    </div>
+
+    <!-- Files list -->
+    <div class="notes-list-box">
+      <div class="notes-list-header">
+        Available Files
+        <span class="notes-count" id="notesCount">0 files</span>
+      </div>
+      <div class="notes-list" id="notesList">
+        <div id="notesList-empty">No files uploaded yet.<br>Be the first to add notes!</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-head">
+    <h2 class="section-title">👩‍🏫 <span>About</span> the Professor</h2>
+  </div>
+  <div class="about-card">
+    <div class="avatar">PC</div>
+    <div>
+      <div class="about-name">Dr. Pushpa Choudhary</div>
+      <div class="about-role">Professor · CS/IT Department</div>
+      <p class="about-bio">
+        With 22+ years of teaching experience covering B.Tech, M.Tech, GATE, and PCM subjects for Classes 11 &amp; 12,
+        Dr. Choudhary brings complex Computer Science concepts to life in simple, interactive Hindi-medium lectures.
+        Author of 50+ research papers in image processing and mobile computing, she now makes her expertise freely
+        available online — especially for students preparing for JEE Main and NEET.
+      </p>
+      <div class="contact-row">
+        <span class="contact-chip">
+          <svg viewBox="0 0 20 20"><path d="M2 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4zm2 0v.01L10 9l6-4.99V4H4zm0 2.24V16h12V6.24L10 11 4 6.24z"/></svg>
+          choudhary.pushpak28@gmail.com
+        </span>
+        <a class="contact-chip" href="https://www.youtube.com/@dr.pushpachoudhary2082" target="_blank">
+          <svg viewBox="0 0 24 24"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.4 5 12 5 12 5s-4.4 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.3.9C6.8 19 12 19 12 19s4.4 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.5V9l5.4 2.8-5.4 2.7z"/></svg>
+          YouTube Channel
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2025 Dr. Pushpa Choudhary · CS/IT Department &nbsp;|&nbsp;
+  <a href="https://www.youtube.com/@dr.pushpachoudhary2082" target="_blank">YouTube Channel</a> &nbsp;|&nbsp;
+  Made with ❤️ for students
+</footer>
+
+<script>
+  /* ══════════════════════════════════════════════════════
+     VIDEO CARDS – auto-build from data attributes
+  ══════════════════════════════════════════════════════ */
+  document.querySelectorAll('.video-card[data-yt-id]').forEach(card => {
+    const id    = card.dataset.ytId;
+    const tag   = card.dataset.tag   || 'Lecture';
+    const title = card.dataset.title || 'Video';
+    const desc  = card.dataset.desc  || '';
+    const ytUrl = `https://www.youtube.com/watch?v=${id}`;
+    const embed = `https://www.youtube.com/embed/${id}`;
+
+    // If it's a placeholder, show a styled placeholder thumb instead of iframe
+    const isPlaceholder = id.startsWith('PLACEHOLDER');
+
+    card.innerHTML = `
+      <div class="video-thumb">
+        ${isPlaceholder
+          ? `<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0a1628;color:#1e3a6e;font-size:.78rem;gap:.4rem;">
+               <svg viewBox="0 0 24 24" width="40" height="40" fill="#1e3a6e"><path d="M15 10l-7 4V6l7 4z"/><rect x="2" y="2" width="20" height="20" rx="4" ry="4" fill="none" stroke="#1e3a6e" stroke-width="1.5"/></svg>
+               <span style="color:#2d4a7a">Replace with real YouTube ID</span>
+             </div>`
+          : `<iframe src="${embed}" allowfullscreen loading="lazy" title="${title}"></iframe>`
+        }
+      </div>
+      <div class="video-body">
+        <span class="video-tag">${tag}</span>
+        <div class="video-title">${title}</div>
+        <div class="video-desc">${desc}</div>
+        ${!isPlaceholder ? `
+        <a class="video-link-btn" href="${ytUrl}" target="_blank">
+          <svg viewBox="0 0 24 24"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.4 5 12 5 12 5s-4.4 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.3.9C6.8 19 12 19 12 19s4.4 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.5V9l5.4 2.8-5.4 2.7z"/></svg>
+          Watch on YouTube
+        </a>` : ''}
+      </div>`;
+  });
+
+  /* ══════════════════════════════════════════════════════
+     FILE UPLOAD & DOWNLOAD (in-memory / localStorage)
+     Files are stored in the browser; anyone on the same
+     device can see them. For a live shared server you'd
+     swap this with an actual backend or Firebase.
+  ══════════════════════════════════════════════════════ */
+  const STORAGE_KEY = 'drpc_notes_v1';
+  let files = [];
+
+  // Load persisted metadata (not file content – content is re-uploaded)
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) files = JSON.parse(saved);
+  } catch(e) {}
+
+  // In-memory blob store so downloads work after upload in same session
+  const blobStore = {};
+
+  function saveIndex() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(files.map(f => ({
+      id: f.id, name: f.name, size: f.size, type: f.type, date: f.date
+    })))); } catch(e) {}
+  }
+
+  function renderFiles() {
+    const list    = document.getElementById('notesList');
+    const empty   = document.getElementById('notesList-empty');
+    const counter = document.getElementById('notesCount');
+    counter.textContent = files.length + ' file' + (files.length !== 1 ? 's' : '');
+
+    if (files.length === 0) {
+      empty.style.display = 'block';
+      // Remove any existing note items
+      list.querySelectorAll('.note-item').forEach(n => n.remove());
+      return;
+    }
+    empty.style.display = 'none';
+
+    // Rebuild list
+    list.querySelectorAll('.note-item').forEach(n => n.remove());
+    files.forEach(f => {
+      const item = document.createElement('div');
+      item.className = 'note-item';
+      item.dataset.id = f.id;
+
+      const ext = (f.name.split('.').pop() || '').toLowerCase();
+      const iconPath = ext === 'pdf'
+        ? 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 1.5V8h4.5L13 3.5zM8 13h8v1H8v-1zm0-3h8v1H8v-1zm0 6h5v1H8v-1z'
+        : 'M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-7-7zm-1 1.5L17.5 9H12V3.5zM6 20V4h4v7h7v9H6z';
+
+      item.innerHTML = `
+        <div class="note-icon">
+          <svg viewBox="0 0 24 24"><path d="${iconPath}"/></svg>
+        </div>
+        <div class="note-meta">
+          <div class="note-name">${escHtml(f.name)}</div>
+          <div class="note-info">${formatSize(f.size)} · ${f.date}</div>
+        </div>
+        <button class="note-dl" onclick="downloadFile('${f.id}')">
+          <svg viewBox="0 0 24 24"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zM4 18h16v2H4v-2z"/></svg>
+          Download
+        </button>`;
+      list.appendChild(item);
+    });
+  }
+
+  window.downloadFile = function(id) {
+    const f = files.find(x => x.id === id);
+    if (!f) return;
+    if (blobStore[id]) {
+      triggerDownload(blobStore[id], f.name, f.type);
+    } else {
+      showStatus('File data not available in this session. Please re-upload.', 'error');
+    }
+  };
+
+  function triggerDownload(blob, name, type) {
+    const url = URL.createObjectURL(new Blob([blob], { type }));
+    const a   = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
+  }
+
+  document.getElementById('fileInput').addEventListener('change', async (e) => {
+    const chosen = Array.from(e.target.files);
+    if (!chosen.length) return;
+
+    for (const file of chosen) {
+      if (file.size > 50 * 1024 * 1024) {
+        showStatus(`"${file.name}" exceeds 50 MB limit.`, 'error');
+        continue;
+      }
+      const id      = 'f' + Date.now() + Math.random().toString(36).slice(2,6);
+      const bytes   = await file.arrayBuffer();
+      blobStore[id] = bytes;
+
+      files.unshift({
+        id, name: file.name, size: file.size, type: file.type,
+        date: new Date().toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' })
+      });
+    }
+
+    saveIndex();
+    renderFiles();
+    showStatus(`✓ ${chosen.length} file${chosen.length > 1 ? 's' : ''} added successfully!`, 'success');
+    e.target.value = '';
+  });
+
+  function showStatus(msg, type) {
+    const el = document.getElementById('uploadStatus');
+    el.textContent = msg;
+    el.className   = type;
+    el.style.display = 'block';
+    setTimeout(() => { el.style.display = 'none'; }, 4000);
+  }
+
+  function formatSize(bytes) {
+    if (bytes < 1024)       return bytes + ' B';
+    if (bytes < 1024*1024)  return (bytes/1024).toFixed(1) + ' KB';
+    return (bytes/1024/1024).toFixed(1) + ' MB';
+  }
+
+  function escHtml(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  // Initial render
+  renderFiles();
+</script>
+
+<!--
+══════════════════════════════════════════════════════════
+  HOW TO ADD VIDEO LINKS IN THE FUTURE
+  ──────────────────────────────────────────────────────
+  1. Find the YouTube video URL, e.g.:
+     https://www.youtube.com/watch?v=dQw4w9WgXcQ
+     The video ID is the part after "v=":  dQw4w9WgXcQ
+
+  2. Copy one of the <div class="video-card"> blocks
+     and change:
+       data-yt-id="dQw4w9WgXcQ"
+       data-tag="Your Category"
+       data-title="Your Video Title"
+       data-desc="Short description"
+
+  3. Save the file. Done!
+══════════════════════════════════════════════════════════
+-->
+</body>
+</html>
